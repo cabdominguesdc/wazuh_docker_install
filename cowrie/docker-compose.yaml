@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: cowrie-cowrie
+    restart: always
+
+    ports:
+      - "2222:2222"
+      - "2223:2223"
+
+    volumes:
+      # Logs, downloads, sessões, etc.
+      - ./cowrie-data/var:/cowrie/cowrie-git/var
+
+      # Configuração
+      - ./cowrie-config/cowrie.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
+      - ./cowrie-config/motd:/cowrie/cowrie-git/honeyfs/etc/motd:ro
